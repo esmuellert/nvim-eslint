@@ -133,21 +133,21 @@ function M.make_client_capabilities()
 end
 
 function M.create_cmd(user_config)
-  local debug_mode = false
-  if user_config and user_config.debug then
-    debug_mode = true
+  user_config = user_config or {}
+  local cmd = { 'node' }
+
+  if type(user_config.node_args) == 'table' then
+    vim.list_extend(cmd, user_config.node_args)
   end
 
-  if debug_mode then
-    return {
-      'node',
-      '--inspect-brk',
-      M.get_plugin_root() .. '/vscode-eslint/server/out/eslintServer.js',
-      '--stdio',
-    }
+  if user_config.debug then
+    table.insert(cmd, '--inspect-brk')
   end
 
-  return { 'node', M.get_plugin_root() .. '/vscode-eslint/server/out/eslintServer.js', '--stdio' }
+  table.insert(cmd, M.get_plugin_root() .. '/vscode-eslint/server/out/eslintServer.js')
+  table.insert(cmd, '--stdio')
+
+  return cmd
 end
 
 function M.gather_watch_paths(bufnr)

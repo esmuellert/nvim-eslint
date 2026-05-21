@@ -60,6 +60,10 @@ In many cases, your repository might function with the default configurations. H
     -- Toggle debug mode for ESLint language server, see debugging part
     debug = false,
 
+    -- Extra arguments passed to the `node` command, e.g.
+    -- { '--max-old-space-size=8192' }. Ignored if `cmd` is set.
+    node_args = {},
+
     -- Command to launch language server. You might hardly want to change this setting
     cmd = M.create_cmd(),
 
